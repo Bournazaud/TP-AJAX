@@ -43,7 +43,14 @@ Les dépôts gèrent l'accès aux entités via Spring Data JPA.
 Cette couche définit les services métier transactionnels qui utilisent la couche "Accès aux données" pour effectuer des opérations complexes.
 
 - [CommandeService](src/main/java/pharmacie/service/CommandeService.java): Gère les commandes de médicaments en assurant le respect des règles métier (vérification des stocks, calcul des totaux, gestion des dispensaires).
+- [ApprovisionnementService](src/main/java/pharmacie/service/ApprovisionnementService.java): Gère le réapprovisionnement automatique en identifiant les médicaments en rupture de stock (unitesEnStock < niveauDeReappro) et en envoyant des e-mails personnalisés aux fournisseurs concernés.
 
+### Solution d'envoi d'e-mails (Auto-documentation)
+Pour l'envoi d'e-mails, l'application utilise **Spring Boot Starter Mail**.
+- **Dépendance** : `spring-boot-starter-mail` (ajoutée dans le `pom.xml`).
+- **Composant principal** : `JavaMailSender`, injecté dans le service `ApprovisionnementService`.
+- **Format des messages** : Utilisation de `MimeMessageHelper` pour envoyer des e-mails au format HTML, permettant de structurer le récapitulatif par catégorie.
+- **Configuration** : Les paramètres SMTP (hôte, port, identifiants) sont définis dans `application.properties`.
 
 ### Couche "Web"
 #### Contrôleurs REST

@@ -181,3 +181,31 @@ INSERT INTO LIGNE (COMMANDE_NUMERO, MEDICAMENT_REFERENCE, QUANTITE) VALUES
 (6, 6, 110), (6, 16, 65), (6, 26, 85), (6, 36, 60), (6, 91, 70),
 (7, 7, 80), (7, 17, 50), (7, 27, 95), (7, 37, 55), (7, 100, 45),
 (8, 8, 100), (8, 18, 75), (8, 28, 80), (8, 38, 70), (8, 48, 60);
+
+-- Insertion des fournisseurs
+INSERT INTO Fournisseur (id, nom, email) VALUES
+(1, 'Fournisseur PharmaPlus', 'remyb+pharmaplus@gmail.com'),
+(2, 'Fournisseur Medisupply', 'remyb+medisupply@gmail.com'),
+(3, 'Fournisseur SanteStock', 'remyb+santestock@gmail.com');
+ALTER TABLE Fournisseur ALTER COLUMN id RESTART WITH 4;
+
+-- Table de jointure Categorie-Fournisseur
+-- Chaque catégorie est fournie par au moins deux fournisseurs
+INSERT INTO categorie_fournisseur (categorie_code, fournisseur_id) VALUES
+(1, 1), (1, 2),
+(2, 1), (2, 3),
+(3, 2), (3, 3),
+(4, 1), (4, 2),
+(5, 1), (5, 3),
+(6, 2), (6, 3),
+(7, 1), (7, 2),
+(8, 1), (8, 3),
+(9, 2), (9, 3),
+(10, 1), (10, 2);
+
+-- Mise à jour de quelques médicaments pour qu'ils soient à réapprovisionner
+UPDATE MEDICAMENT SET unites_en_stock = 10 WHERE reference = 8; -- Morphine 10mg, niveau de réapprovisionnement est 15
+UPDATE MEDICAMENT SET unites_en_stock = 10 WHERE reference = 19; -- Étodolac 400mg, niveau de réapprovisionnement est 15
+UPDATE MEDICAMENT SET unites_en_stock = 15 WHERE reference = 30; -- Clindamycine 300mg, niveau de réapprovisionnement est 16
+UPDATE MEDICAMENT SET unites_en_stock = 10 WHERE reference = 50; -- Pioglitazone 30mg, niveau de réapprovisionnement est 10 (ne sera pas commandé)
+UPDATE MEDICAMENT SET unites_en_stock = 12 WHERE reference = 60; -- Rupatadine 10mg, niveau de réapprovisionnement est 14

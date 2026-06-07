@@ -1,5 +1,6 @@
 package pharmacie.entity;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -35,4 +36,12 @@ public class Categorie {
 	@JsonIgnoreProperties({"categorie", "lignes"})
 	private List<Medicament> medicaments = new LinkedList<>();
 
+    @ToString.Exclude
+    @ManyToMany
+    @JoinTable(
+        name = "categorie_fournisseur",
+        joinColumns = @JoinColumn(name = "categorie_code"),
+        inverseJoinColumns = @JoinColumn(name = "fournisseur_id")
+    )
+    private List<Fournisseur> fournisseurs = new ArrayList<>();
 }
